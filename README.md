@@ -1,77 +1,28 @@
 # Harcama Takipçisi
 
-Programlamaya Giriş dersi için hazırladığım, terminalde çalışan basit bir Python harcama takip uygulaması.
+Harcama Takipçisi, günlük harcamalarını kaydedebileceğin ve kategorilere göre ne kadar harcadığını görebileceğin bir Windows masaüstü uygulamasıdır. Arayüz Türkçedir ve tutarlar TL cinsinden gösterilir.
 
-## Ne yapar?
+## İndir ve çalıştır
 
-- Harcama ekler (açıklama, kategori, tutar). Tarih otomatik olarak bugünün tarihi yazılır.
-- Kategoriler hazırdır: Yemek, Ulaşım, Fatura, Eğitim, Eğlence, Diğer.
-- Harcamaları numaralı liste olarak gösterir.
-- Harcama siler.
-- Kategoriye göre toplamları ve genel toplamı gösterir (özet).
-- Verileri `harcamalar.json` dosyasına kaydeder. Program kapanıp açılınca kayıtlar korunur.
-- Hatalı girişleri kontrol eder: boş açıklama, sayı olmayan tutar, geçersiz numara. Tutar `125,50` veya `125.50` biçiminde girilebilir.
+Windows'ta Tkinter içeren Python 3.8 veya üzeri kurulu olmalı.
 
-## Nasıl çalışır?
+1. GitHub’da [harcama.pyw](./harcama.pyw) dosyasını aç.
+2. Sağ üstteki **Download raw file** simgesine tıklayarak dosyayı indir.
+3. İndirilen `harcama.pyw` dosyasına çift tıkla. Harcama Takipçisi komut penceresi açmadan çalışır.
 
-Python 3 yüklü olmalıdır. Başka bir kütüphane gerekmez.
+Dosya başka bir uygulamayla açılıyorsa sağ tıkla, **Birlikte aç** menüsünden Python’un `pythonw.exe` çalıştırıcısını seç.
 
-```
-python harcama.py
-```
+## Kullanım
 
-Program bir menü gösterir. Numarayı yazıp Enter'a basarak işlem seçilir:
+- Açıklamayı, kategoriyi ve tutarı girip **Harcama ekle** düğmesine bas. Hazır kategorilerden birini seçebilir veya kendi kategorini yazabilirsin. Tutarı `125,50` biçiminde girebilirsin.
+- Üstteki kartlarda toplam harcamayı, kayıt sayısını ve kategori sayısını görebilirsin. **Kategori dağılımı** bölümü her kategorinin toplamını ve genel toplam içindeki payını gösterir.
+- Bir kaydı silmek için **Harcama geçmişi** bölümünden kaydı seç, **Seçileni sil** düğmesine bas ve işlemi onayla.
+- Eski Python sürümünden kalan `harcamalar.json` dosyanı taşımak için **JSON içe aktar** düğmesini kullan. İçe aktarma, seçtiğin dosyadaki kayıtları mevcut listeye ekler. Aynı dosyayı tekrar aktarırsan kayıtlar tekrar eklenir.
 
-1. Ekle
-2. Listele
-3. Sil
-4. Özet
-5. Çıkış
+## Kayıtlar nerede tutulur?
 
-İlk çalıştırmada `harcamalar.json` dosyası yoktur. Program ilk harcama eklendiğinde dosyayı kendisi oluşturur.
+Harcamalar bilgisayarında otomatik olarak `%LOCALAPPDATA%\HarcamaTakipcisi\harcamalar.json` dosyasına kaydedilir. Yedek almak için bu dosyanın bir kopyasını saklayabilirsin. Silme işlemi ilgili kaydı dosyadan kaldırır ve uygulama ayrı bir işlem günlüğü tutmaz.
 
-## Örnek kullanım
+## Kaynak kod
 
-```
---- HARCAMA TAKİP ---
-1) Ekle  2) Listele  3) Sil  4) Özet  5) Çıkış
-Seçiminiz: 1
-Açıklama: Öğle yemeği
-1 - Yemek
-2 - Ulaşım
-3 - Fatura
-4 - Eğitim
-5 - Eğlence
-6 - Diğer
-Kategori numarası: 1
-Tutar (TL): 125,50
-Harcama eklendi.
-```
-
-## Kodun yapısı
-
-- `yukle` / `kaydet`: JSON dosyasından okur ve dosyaya yazar. Dosya yoksa boş liste döndürür, dosya bozuksa hata mesajı verip programı durdurur.
-- `tutar_al`: geçerli bir tutar girilene kadar sorar (sıfırdan büyük olmalı).
-- `numara_al`: 1 ile verilen üst sınır arasında bir sayı girilene kadar sorar.
-- `ekle`: açıklama, kategori ve tutarı alıp listeye ekler, dosyaya kaydeder.
-- `listele`: harcamaları numaralı olarak yazdırır.
-- `sil`: numarası girilen harcamayı listeden çıkarır ve dosyaya kaydeder.
-- `ozet`: sözlük kullanarak her kategorinin toplamını ve genel toplamı hesaplar.
-- `menu`: menüyü bir `while` döngüsüyle çalıştırır.
-
-## Kayıt biçimi
-
-Her harcama `harcamalar.json` içinde şu alanlarla tutulur:
-
-```json
-{
-    "aciklama": "Öğle yemeği",
-    "kategori": "Yemek",
-    "tutar": 125.5,
-    "tarih": "2026-12-11"
-}
-```
-
-## Kullanılan yapay zeka araçları
-
-Bu projede **Claude** (Anthropic) kullandım. Proje fikrini seçmek, kodun ilk halini yazdırmak, kodu kontrol ettirmek, README hazırlamak ve GitHub'a nasıl yükleyeceğimi öğrenmek için yardım aldım. Kodu inceledim ve her fonksiyonun ne yaptığını öğrendim.
+Uygulama Python ve Tkinter ile yazılmıştır. Arayüz ve kayıt işlemleri [harcama.pyw](./harcama.pyw) dosyasındadır.
