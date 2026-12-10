@@ -6,7 +6,7 @@ Harcama Takipçisi, günlük harcamalarını kaydedebileceğin ve kategorilere g
 
 Windows'ta Tkinter içeren Python 3.8 veya üzeri kurulu olmalı.
 
-1. GitHub’da [harcama.pyw](./harcama.pyw) dosyasını aç.
+1. GitHub’da [harcama.pyw](./harcama.py) dosyasını aç.
 2. Sağ üstteki **Download raw file** simgesine tıklayarak dosyayı indir.
 3. İndirilen `harcama.pyw` dosyasına çift tıkla. Harcama Takipçisi komut penceresi açmadan çalışır.
 
