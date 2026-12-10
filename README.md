@@ -4,37 +4,74 @@ Programlamaya Giriş dersi için hazırladığım, terminalde çalışan basit b
 
 ## Ne yapar?
 
-- Harcama ekler (açıklama, kategori, tutar)
-- Harcamaları numaralı liste olarak gösterir
-- Kategoriye göre toplamları ve genel toplamı raporlar
-- Harcama siler
-- Verileri `harcamalar.json` dosyasına kaydeder, program kapanıp açılınca kayıtlar korunur
+- Harcama ekler (açıklama, kategori, tutar). Tarih otomatik olarak bugünün tarihi yazılır.
+- Kategoriler hazırdır: Yemek, Ulaşım, Fatura, Eğitim, Eğlence, Diğer.
+- Harcamaları numaralı liste olarak gösterir.
+- Harcama siler.
+- Kategoriye göre toplamları ve genel toplamı gösterir (özet).
+- Verileri `harcamalar.json` dosyasına kaydeder. Program kapanıp açılınca kayıtlar korunur.
+- Hatalı girişleri kontrol eder: boş açıklama, sayı olmayan tutar, geçersiz numara. Tutar `125,50` veya `125.50` biçiminde girilebilir.
 
 ## Nasıl çalışır?
 
-Python 3 yüklü olmalı. Başka bir kütüphane gerekmez.
+Python 3 yüklü olmalıdır. Başka bir kütüphane gerekmez.
 
-    python harcama.py
+```
+python harcama.py
+```
 
 Program bir menü gösterir. Numarayı yazıp Enter'a basarak işlem seçilir:
 
-1. Harcama ekle
-2. Harcamaları listele
-3. Kategori raporu
-4. Harcama sil
+1. Ekle
+2. Listele
+3. Sil
+4. Özet
 5. Çıkış
+
+İlk çalıştırmada `harcamalar.json` dosyası yoktur. Program ilk harcama eklendiğinde dosyayı kendisi oluşturur.
+
+## Örnek kullanım
+
+```
+--- HARCAMA TAKİP ---
+1) Ekle  2) Listele  3) Sil  4) Özet  5) Çıkış
+Seçiminiz: 1
+Açıklama: Öğle yemeği
+1 - Yemek
+2 - Ulaşım
+3 - Fatura
+4 - Eğitim
+5 - Eğlence
+6 - Diğer
+Kategori numarası: 1
+Tutar (TL): 125,50
+Harcama eklendi.
+```
 
 ## Kodun yapısı
 
-- `harcamalari_yukle` / `harcamalari_kaydet`: JSON dosyasından okur ve dosyaya yazar
-- `harcama_ekle`: kullanıcıdan bilgi alır, tutarı kontrol eder, listeye ekler
-- `harcamalari_listele`: harcamaları yazdırır
-- `toplam_hesapla`: tüm harcamaların toplamını döndürür
-- `kategori_toplamlari`: sözlük kullanarak her kategorinin toplamını hesaplar
-- `rapor_goster`: kategori raporunu yazdırır
-- `harcama_sil`: numarası girilen harcamayı siler
-- `main`: menüyü bir `while` döngüsüyle çalıştırır
+- `yukle` / `kaydet`: JSON dosyasından okur ve dosyaya yazar. Dosya yoksa boş liste döndürür, dosya bozuksa hata mesajı verip programı durdurur.
+- `tutar_al`: geçerli bir tutar girilene kadar sorar (sıfırdan büyük olmalı).
+- `numara_al`: 1 ile verilen üst sınır arasında bir sayı girilene kadar sorar.
+- `ekle`: açıklama, kategori ve tutarı alıp listeye ekler, dosyaya kaydeder.
+- `listele`: harcamaları numaralı olarak yazdırır.
+- `sil`: numarası girilen harcamayı listeden çıkarır ve dosyaya kaydeder.
+- `ozet`: sözlük kullanarak her kategorinin toplamını ve genel toplamı hesaplar.
+- `menu`: menüyü bir `while` döngüsüyle çalıştırır.
+
+## Kayıt biçimi
+
+Her harcama `harcamalar.json` içinde şu alanlarla tutulur:
+
+```json
+{
+    "aciklama": "Öğle yemeği",
+    "kategori": "Yemek",
+    "tutar": 125.5,
+    "tarih": "2026-12-11"
+}
+```
 
 ## Kullanılan yapay zeka araçları
 
-Bu projede **Claude** (Anthropic) kullandım. Proje fikrini seçmek, kodun ilk halini yazdırmak ve GitHub'a nasıl yükleyeceğimi öğrenmek için yardım aldım. Kodu çalıştırıp inceledim ve her fonksiyonun ne yaptığını öğrendim.
+Bu projede **Claude** (Anthropic) kullandım. Proje fikrini seçmek, kodun ilk halini yazdırmak, kodu kontrol ettirmek, README hazırlamak ve GitHub'a nasıl yükleyeceğimi öğrenmek için yardım aldım. Kodu inceledim ve her fonksiyonun ne yaptığını öğrendim.
